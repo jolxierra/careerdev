@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigating Autonomy & Well-being</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calm Seas Neutrals -->
+    <!-- Application Structure Plan: The application is structured into thematic, scrollable sections rather than linear slides. A sticky navigation bar allows users to jump between the two core models: the personal "Sailboat Metaphor" and the "Career Sailboat Model". The core of the app features two large, interactive diagrams created with HTML/CSS. Users click on different parts of the sailboat (e.g., sails, hull) to display detailed information in an adjacent panel. This interactive approach was chosen to transform passive learning into active exploration, reinforcing the metaphorical concepts and making the dense information more digestible and engaging. The structure flows from a general introduction to the two specific models, followed by a summary of overarching principles, the practitioner's role, and a final interactive reflection activity to apply the concepts. The "Activity" section now includes two new Gemini API-powered buttons to assist with personal reflection and brainstorming client interventions. -->
+    <!-- Visualization & Content Choices: The primary visualization is two interactive diagrams of sailboats, built with styled HTML divs. Report Info: Sailboat Metaphor components. -> Goal: Organize & Inform. -> Viz/Method: Interactive HTML/CSS Diagram. -> Interaction: On-click event listeners reveal corresponding descriptive text in a side panel. -> Justification: This promotes user engagement and makes the complex metaphor easier to understand by breaking it into explorable parts. Report Info: Career Sailboat Model. -> Goal: Organize & Inform. -> Viz/Method: A second interactive HTML/CSS Diagram. -> Interaction: On-click reveal. -> Justification: Provides a consistent user experience and reinforces the second core concept interactively. Report Info: Key principles and practitioner role. -> Goal: Inform. -> Viz/Method: Styled content cards using Tailwind CSS Grid. -> Interaction: Subtle hover effects. -> Justification: Presents summary information in a clean, scannable format. Report Info: Practical exploration prompts. -> Goal: Engage & Apply. -> Viz/Method: HTML text areas with a new Gemini API-powered button. -> Interaction: User can type reflections, then click the button to get AI-generated insights or suggestions. A loading indicator is shown during the API call. -> Justification: Fulfills the presentation's goal of practical application while providing a powerful, interactive generative tool to aid the user's reflection process. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-calm-white { background-color: #f8f7f4; }
+        .bg-calm-water { background-color: #e0e7ff; }
+        .text-calm-deepblue { color: #1e3a8a; }
+        .text-calm-blue { color: #3b82f6; }
+        .text-calm-gray { color: #4b5563; }
+        .border-calm-blue { border-color: #3b82f6; }
+        .active-nav {
+            color: #1e3a8a;
+            font-weight: 600;
+            border-bottom: 2px solid #1e3a8a;
+        }
+        .nav-link {
+            cursor: pointer;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .sailboat-part {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px dashed transparent;
+        }
+        .sailboat-part:hover, .sailboat-part.selected {
+            border-color: #fb923c;
+            transform: scale(1.05);
+        }
+        .sail {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 120px solid #ffffff;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-calm-white text-calm-gray">
+
+    <header class="sticky top-0 bg-calm-white/80 backdrop-blur-md shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-center items-center space-x-4 md:space-x-8">
+            <a class="nav-link active-nav" data-target="home">Home</a>
+            <a class="nav-link" data-target="sailboat-metaphor">The Sailboat Metaphor</a>
+            <a class="nav-link" data-target="csm">Career Sailboat Model</a>
+            <a class="nav-link" data-target="principles">Core Principles</a>
+            <a class="nav-link" data-target="practitioner">Practitioner's Role</a>
+            <a class="nav-link" data-target="activity">Activity</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="home" class="content-section active text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-calm-deepblue mb-4">Setting Sail: Navigating Autonomy & Well-being</h1>
+            <p class="text-lg md:text-xl italic text-calm-gray max-w-3xl mx-auto" style="font-family: 'Lora', serif;">"I am not afraid of storms for I am learning how to sail my ship."</p>
+            <p class="text-md text-calm-gray mb-8">- Louisa May Alcott</p>
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold text-calm-deepblue mb-4">Welcome to Your Voyage</h2>
+                <p class="text-left leading-relaxed">This interactive experience introduces two powerful metaphorical frameworks from positive psychology: **The Sailboat Metaphor** and the **Career Sailboat Model (CSM)**. Our goal is to demonstrate how these models can be applied to enhance individual autonomy and well-being in practical settings. As practitioners, our role is to help clients realize they are the captain of their own ship and empower them to act accordingly, fostering true independence. Use the navigation above to explore each concept.</p>
+            </div>
+        </section>
+
+        <section id="sailboat-metaphor" class="content-section">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-calm-deepblue">The Sailboat Metaphor: A Map of the Self</h2>
+                <p class="mt-4 max-w-3xl mx-auto">This model provides a simple, holistic perspective on the self and the many factors influencing our well-being. It helps us understand our inner world and how we interact with our environment. **Click on the different parts of the sailboat below** to learn about each element.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="relative w-full h-96 bg-calm-water rounded-lg flex items-center justify-center p-4">
+                    <!-- Sailboat Diagram -->
+                    <div class="relative w-64 h-64">
+                        <!-- Mast -->
+                        <div class="absolute bg-yellow-900 w-2 h-56 left-1/2 -translate-x-1/2 bottom-16"></div>
+                        <!-- Hull -->
+                        <div data-target="captain" class="sailboat-part absolute w-full h-16 bg-yellow-800 bottom-0 rounded-t-full flex items-center justify-center text-white font-bold text-sm">Captain (You!)</div>
+                        <!-- Sails -->
+                        <div data-target="sails" class="sailboat-part absolute bottom-20 left-1/2" style="width: 0; height: 0; border-left: 70px solid transparent; border-right: 0px solid transparent; border-bottom: 140px solid white;"></div>
+                        <!-- Steering Wheel -->
+                        <div data-target="steering-wheel" class="sailboat-part absolute bottom-4 right-4 bg-yellow-900 w-8 h-8 rounded-full flex items-center justify-center text-white text-xl">舵</div>
+                        <!-- Compass -->
+                        <div data-target="compass" class="sailboat-part absolute bottom-4 left-4 bg-gray-700 w-8 h-8 rounded-full flex items-center justify-center text-white text-xl">🧭</div>
+                        <!-- Leaks -->
+                        <div data-target="leaks" class="sailboat-part absolute bottom-1 left-20 text-blue-900 text-2xl font-bold">~~~</div>
+                        <!-- Other elements -->
+                        <div data-target="water" class="sailboat-part absolute bottom-[-30px] left-[-30px] text-blue-500 text-lg">Water</div>
+                        <div data-target="weather" class="sailboat-part absolute top-2 right-2 text-gray-600 text-2xl">☁️</div>
+                        <div data-target="other-boats" class="sailboat-part absolute bottom-4 right-[-50px] text-lg">⛵</div>
+                    </div>
+                </div>
+                <div id="sailboat-details" class="bg-white p-6 rounded-lg shadow-md min-h-[24rem]">
+                    <h3 id="sailboat-detail-title" class="text-2xl font-bold text-calm-deepblue mb-4">Select an Element</h3>
+                    <p id="sailboat-detail-text" class="leading-relaxed">Click on a part of the sailboat diagram to see its description here. This will help you understand how each component contributes to your journey of well-being.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="csm" class="content-section">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-calm-deepblue">The Career Sailboat Model (CSM)</h2>
+                <p class="mt-4 max-w-3xl mx-auto">The CSM is a specialized metaphor designed to help clients visualize their career choice process as a sea voyage. It focuses on four interacting factors that influence the journey. **Click on the labeled parts of the boat** to explore them.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="relative w-full h-96 bg-sky-200 rounded-lg flex items-center justify-center p-4">
+                    <!-- CSM Sailboat Diagram -->
+                    <div class="relative w-72 h-72">
+                         <div class="absolute bg-gray-600 w-2 h-64 left-1/2 -translate-x-1/2 bottom-16"></div>
+                         <div data-target="csm-hull" class="sailboat-part absolute w-full h-20 bg-red-800 bottom-0 rounded-t-full flex items-center justify-center text-white font-bold text-sm px-2">Hull (Individual Factors)</div>
+                         <div data-target="csm-mainsail" class="sailboat-part absolute bottom-24 left-1/2" style="width: 0; height: 0; border-left: 80px solid transparent; border-right: 0px solid transparent; border-bottom: 160px solid #f0f9ff;">
+                            <span class="absolute -left-16 bottom-8 text-xs text-black -rotate-90">Main Sail (Systemic)</span>
+                         </div>
+                         <div data-target="csm-headsail" class="sailboat-part absolute bottom-20 right-1/2" style="width: 0; height: 0; border-right: 50px solid transparent; border-left: 0px solid transparent; border-bottom: 100px solid #e0f2fe;">
+                             <span class="absolute -right-12 bottom-6 text-xs text-black -rotate-90">Headsail (Social)</span>
+                         </div>
+                         <div data-target="csm-chance" class="sailboat-part absolute top-0 left-0 text-3xl">💨🌊</div>
+                    </div>
+                </div>
+                <div id="csm-details" class="bg-white p-6 rounded-lg shadow-md min-h-[24rem]">
+                    <h3 id="csm-detail-title" class="text-2xl font-bold text-calm-deepblue mb-4">Select a Factor</h3>
+                    <p id="csm-detail-text" class="leading-relaxed">Click on a part of the Career Sailboat to learn how different factors—from personal skills to unpredictable events—shape a career path.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="principles" class="content-section">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-calm-deepblue">Keys to Well-being</h2>
+                <p class="mt-4 max-w-3xl mx-auto">Navigating successfully requires more than just knowing the parts of your boat. It involves a set of core principles that apply to both life and career journeys. These are the active ingredients for enhancing autonomy and well-being.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Action</h3>
+                    <p>Awareness is not enough; specific behavioral steps are required to align with values and use strengths.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Balance</h3>
+                    <p>Too much focus on any single component (e.g., goals, weaknesses) is unlikely to result in well-being.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Considering All Elements</h3>
+                    <p>Ignoring elements (e.g., strengths, compass, autonomy) can lead to low well-being.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Continuous Involvement</h3>
+                    <p>Valued living, addressing weaknesses, and developing strengths are ongoing processes requiring continuous attention.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Flexibility</h3>
+                    <p>Be ready to change direction or adjust sails as internal or external circumstances change.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <h3 class="font-bold text-xl text-calm-blue mb-2">Holistic Self-Understanding</h3>
+                    <p>The metaphors provide a framework to understand strengths, weaknesses, and internal/external influences for balanced coping.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="practitioner" class="content-section">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-calm-deepblue">Practitioner as a Lighthouse: Guiding, Not Directing</h2>
+                <p class="mt-4 max-w-3xl mx-auto">Our role is not to steer the client's boat, but to act as a lighthouse—a stable, illuminating guide on their journey towards independence. This approach fosters self-exploration and empowers the client.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="text-center text-8xl">💡</div>
+                <div>
+                    <ul class="space-y-4 list-disc list-inside">
+                        <li><b>Assists in navigation:</b> Highlights possibilities and potential pitfalls.</li>
+                        <li><b>Clarifies current position:</b> Helps clients increase awareness of their values, goals, strengths, and weaknesses.</li>
+                        <li><b>Sheds light on circumstances:</b> Illuminates the client's current environment and the factors at play.</li>
+                        <li><b>Provides temporary aid:</b> The ultimate goal is always the client's independence and ability to navigate on their own.</li>
+                        <li><b>Facilitates Self-Exploration:</b> Metaphors offer a "safe" way for clients to describe personal feelings and experiences indirectly.</li>
+                        <li class="font-bold text-calm-deepblue">Crucially, a lighthouse does NOT dictate the direction or destination of the boat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="activity" class="content-section">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-calm-deepblue">Time for Practical Exploration!</h2>
+                <p class="mt-4 max-w-3xl mx-auto">Now, let's move from theory to practice. Use the space below to reflect on your own "boat" or consider how you might use these metaphors with a client. Your reflections are not saved.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                 <div class="flex justify-center mb-6 border-b">
+                    <button id="btn-individual" class="px-4 py-2 text-lg font-semibold border-b-4 border-calm-blue text-calm-deepblue">Individual Reflection</button>
+                    <button id="btn-client" class="px-4 py-2 text-lg font-semibold border-b-4 border-transparent text-gray-500">Client Scenario</button>
+                </div>
+                <div id="activity-individual">
+                    <h3 class="font-bold text-xl text-calm-blue mb-4">My Sailboat</h3>
+                    <p class="mb-4">Draw or just reflect on your own Sailboat. Label each part according to your current life situation. Use the prompts below to guide you.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="font-semibold">What is your 'Steering Wheel' (values)?</label>
+                            <textarea id="reflection-values" class="w-full mt-1 p-2 border rounded-md" rows="2"></textarea>
+                        </div>
+                        <div>
+                            <label class="font-semibold">What are your current 'Sails' (strengths)?</label>
+                            <textarea id="reflection-sails" class="w-full mt-1 p-2 border rounded-md" rows="2"></textarea>
+                        </div>
+                        <div>
+                            <label class="font-semibold">Where are your 'Leaks' (weaknesses)?</label>
+                            <textarea id="reflection-leaks" class="w-full mt-1 p-2 border rounded-md" rows="2"></textarea>
+                        </div>
+                        <div>
+                            <label class="font-semibold">What's the 'Weather' (uncontrollable circumstances) like right now?</label>
+                            <textarea id="reflection-weather" class="w-full mt-1 p-2 border rounded-md" rows="2"></textarea>
+                        </div>
+                        <div>
+                            <label class="font-semibold">Who are the 'Other Boats' (social network) around you?</label>
+                            <textarea id="reflection-social" class="w-full mt-1 p-2 border rounded-md" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <button id="btn-get-perspective" class="mt-4 bg-orange-500 text-white font-bold py-2 px-4 rounded-full shadow hover:bg-orange-600 transition-colors">✨ Get New Perspective</button>
+                    <div id="reflection-output" class="mt-4 p-4 bg-gray-100 rounded-lg hidden"></div>
+                </div>
+                <div id="activity-client" class="hidden">
+                    <h3 class="font-bold text-xl text-calm-blue mb-4">Challenging Client Scenario</h3>
+                    <p class="mb-4">Think of a challenging client scenario. How might you use one of these metaphors to help them articulate their situation and identify potential paths forward? Which elements would you focus on first?</p>
+                     <textarea id="client-scenario-textarea" class="w-full mt-1 p-2 border rounded-md" rows="10" placeholder="Describe the scenario and your approach..."></textarea>
+                     <button id="btn-suggest-interventions" class="mt-4 bg-orange-500 text-white font-bold py-2 px-4 rounded-full shadow hover:bg-orange-600 transition-colors">✨ Suggest Interventions</button>
+                     <div id="intervention-output" class="mt-4 p-4 bg-gray-100 rounded-lg hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const btnIndividual = document.getElementById('btn-individual');
+            const btnClient = document.getElementById('btn-client');
+            const activityIndividual = document.getElementById('activity-individual');
+            const activityClient = document.getElementById('activity-client');
+            const btnGetPerspective = document.getElementById('btn-get-perspective');
+            const btnSuggestInterventions = document.getElementById('btn-suggest-interventions');
+            const reflectionOutput = document.getElementById('reflection-output');
+            const interventionOutput = document.getElementById('intervention-output');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetId = link.getAttribute('data-target');
+                    navLinks.forEach(nav => nav.classList.remove('active-nav'));
+                    link.classList.add('active-nav');
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const sailboatData = {
+                'captain': { title: 'The Captain (You!)', text: 'The individual is the only one who can change their own behavior and reality, realizing their personal agency.' },
+                'steering-wheel': { title: 'Steering Wheel (Values)', text: 'Represents personal values – "how we want to live our life". Values are directions, not destinations, and are best formulated as verbs (e.g., "being creative"). Aligning with adaptive values enhances well-being.' },
+                'sails': { title: 'Sails (Strengths)', text: 'Represent personal strengths that facilitate valued living and goal achievement. They include positive traits, behaviors, thoughts, and feelings that are authentic and energizing. Hoisting the sails is crucial for forward momentum.' },
+                'compass': { title: 'Compass (Inner Feedback)', text: 'Represents feelings, emotions, and intuition. Both positive and negative emotions serve as valuable guides, signaling whether you are on the right track or if attention is required. Suppressing negative feelings can be a "leak".' },
+                'leaks': { title: 'Leaks (Weaknesses)', text: 'Represent factors that hinder valued living and goal achievement, reducing well-being (e.g., negative thinking, suppressing emotions). Addressing leaks is important, but solely focusing on them is unlikely to increase well-being; hoisting the sails is also necessary.' },
+                'water': { title: 'Water (Environment)', text: 'Your direct environment (job, house, location). You can change the water by steering in a different direction, but changing the environment alone won\'t automatically increase well-being if underlying "leaks" aren\'t addressed.' },
+                'weather': { title: 'Weather (Uncontrollable Circumstances)', text: 'Symbolizes uncontrollable life circumstances (both positive and negative). Though beyond control, how you deal with them significantly impacts well-being and resilience.' },
+                'other-boats': { title: 'Other Boats (Social Network)', text: 'Represent the people who surround you. They can influence you positively or negatively. It\'s important to stay true to your own values and direction rather than letting others dictate your course.' }
+            };
+
+            const csmData = {
+                'csm-hull': { title: 'Hull (Individual/Personal Factors)', text: 'Represents elements like interests, skills, values, and vocational maturity, which determine the direction of your career journey.' },
+                'csm-mainsail': { title: 'Main Sail (Political, Economic, Legal, Systemic Factors)', text: 'Symbolizes macro-level influences such as socio-economic structure, laws, labor market, and employment opportunities.' },
+                'csm-headsail': { title: 'Headsail (Social Factors)', text: 'Represents social influences like family characteristics, cultural realities, and media.' },
+                'csm-chance': { title: 'Wind, Currents, & Waves (Chance Factors)', text: 'Symbolize uncontrollable and unpredictable events such as health conditions, natural events, or unexpected coincidences.' }
+            };
+
+            const sailboatParts = document.querySelectorAll('#sailboat-metaphor .sailboat-part');
+            const sailboatDetailTitle = document.getElementById('sailboat-detail-title');
+            const sailboatDetailText = document.getElementById('sailboat-detail-text');
+
+            sailboatParts.forEach(part => {
+                part.addEventListener('click', () => {
+                    const targetId = part.getAttribute('data-target');
+                    const data = sailboatData[targetId];
+                    if (data) {
+                        sailboatDetailTitle.textContent = data.title;
+                        sailboatDetailText.textContent = data.text;
+                        sailboatParts.forEach(p => p.classList.remove('selected'));
+                        part.classList.add('selected');
+                    }
+                });
+            });
+
+            const csmParts = document.querySelectorAll('#csm .sailboat-part');
+            const csmDetailTitle = document.getElementById('csm-detail-title');
+            const csmDetailText = document.getElementById('csm-detail-text');
+
+            csmParts.forEach(part => {
+                part.addEventListener('click', () => {
+                    const targetId = part.getAttribute('data-target');
+                    const data = csmData[targetId];
+                    if (data) {
+                        csmDetailTitle.textContent = data.title;
+                        csmDetailText.textContent = data.text;
+                        csmParts.forEach(p => p.classList.remove('selected'));
+                        part.classList.add('selected');
+                    }
+                });
+            });
+            
+            btnIndividual.addEventListener('click', () => {
+                activityIndividual.classList.remove('hidden');
+                activityClient.classList.add('hidden');
+                btnIndividual.classList.add('border-calm-blue', 'text-calm-deepblue');
+                btnIndividual.classList.remove('border-transparent', 'text-gray-500');
+                btnClient.classList.add('border-transparent', 'text-gray-500');
+                btnClient.classList.remove('border-calm-blue', 'text-calm-deepblue');
+            });
+
+            btnClient.addEventListener('click', () => {
+                activityClient.classList.remove('hidden');
+                activityIndividual.classList.add('hidden');
+                btnClient.classList.add('border-calm-blue', 'text-calm-deepblue');
+                btnClient.classList.remove('border-transparent', 'text-gray-500');
+                btnIndividual.classList.add('border-transparent', 'text-gray-500');
+                btnIndividual.classList.remove('border-calm-blue', 'text-calm-deepblue');
+            });
+            
+            async function callGeminiApi(prompt, outputElement) {
+                outputElement.classList.remove('hidden');
+                outputElement.innerHTML = `<div class="flex items-center space-x-2 text-calm-blue animate-pulse"><div class="w-4 h-4 rounded-full bg-calm-blue"></div><div>Generating insights...</div></div>`;
+                
+                let retryCount = 0;
+                const maxRetries = 5;
+                const baseDelay = 1000;
+
+                const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                while(retryCount < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.status === 429) {
+                            const delay = baseDelay * Math.pow(2, retryCount) + Math.random() * 1000;
+                            retryCount++;
+                            await new Promise(res => setTimeout(res, delay));
+                            continue;
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const text = result.candidates[0].content.parts[0].text;
+                            outputElement.innerHTML = `<div class="prose max-w-none text-calm-gray">${text.replace(/\n/g, '<br>')}</div>`;
+                        } else {
+                            outputElement.innerHTML = `<p class="text-red-500">Error: Could not get a valid response from the API. Please try again.</p>`;
+                        }
+                        return;
+
+                    } catch (error) {
+                        outputElement.innerHTML = `<p class="text-red-500">Error: An unexpected error occurred. Please try again.</p>`;
+                        console.error('API call failed:', error);
+                        return;
+                    }
+                }
+                outputElement.innerHTML = `<p class="text-red-500">Error: Maximum retry attempts reached. Please try again later.</p>`;
+            }
+
+            btnGetPerspective.addEventListener('click', async () => {
+                const values = document.getElementById('reflection-values').value;
+                const sails = document.getElementById('reflection-sails').value;
+                const leaks = document.getElementById('reflection-leaks').value;
+                const weather = document.getElementById('reflection-weather').value;
+                const social = document.getElementById('reflection-social').value;
+
+                if (!leaks && !weather) {
+                    reflectionOutput.classList.remove('hidden');
+                    reflectionOutput.innerHTML = `<p class="text-red-500">Please provide some input for your 'Leaks' or 'Weather' to get a new perspective.</p>`;
+                    return;
+                }
+
+                const prompt = `Act as a positive psychology practitioner. The user has described their current life situation using the Sailboat Metaphor. They are looking for a new perspective. Reframe their challenge in a supportive and solution-oriented way.
+                Steering Wheel (Values): ${values}
+                Sails (Strengths): ${sails}
+                Leaks (Weaknesses): ${leaks}
+                Weather (Uncontrollable Circumstances): ${weather}
+                Other Boats (Social Network): ${social}
+                Please respond with a helpful, encouraging message that uses the metaphor to guide them towards action and focusing on their strengths and values.`;
+
+                callGeminiApi(prompt, reflectionOutput);
+            });
+            
+            btnSuggestInterventions.addEventListener('click', async () => {
+                const scenario = document.getElementById('client-scenario-textarea').value;
+
+                if (!scenario) {
+                    interventionOutput.classList.remove('hidden');
+                    interventionOutput.innerHTML = `<p class="text-red-500">Please describe a client scenario to get intervention suggestions.</p>`;
+                    return;
+                }
+                
+                const prompt = `Act as a practitioner in positive psychology. The user has described a challenging client scenario. Provide practical, insightful suggestions on how to use the Sailboat Metaphor and the Career Sailboat Model to help the client. Focus on questions you could ask and interventions you could suggest, linking them directly to the elements of the metaphors (e.g., values as a steering wheel, strengths as sails).
+                Client Scenario: ${scenario}
+                Please respond with a structured list of actionable ideas.`;
+
+                callGeminiApi(prompt, interventionOutput);
+            });
+
+        });
+    </script>
+</body>
+</html>
